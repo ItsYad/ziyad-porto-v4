@@ -55,7 +55,7 @@ export function GalleryApp({ lang }: GalleryAppProps) {
               onClick={() =>
                 setLightbox({
                   src: col.coverImage,
-                  caption: `${col.title[lang]} — ${col.summary[lang]}`,
+                  caption: `${col.title[lang]}: ${col.summary[lang]}`,
                 })
               }
               className="w-full h-44 overflow-hidden bg-[var(--surface-muted)] block cursor-pointer group"

@@ -40,7 +40,7 @@ export const TRACK_LIST: TrackItem[] = [
   },
   {
     id: "sal-priadi",
-    title: "Sal Priadi — Pilihan Nostalgia",
+    title: "Sal Priadi: Pilihan Nostalgia",
     artist: "Sal Priadi · Warm Piano",
     category: "Indie ID",
     youtubeUrl: "https://www.youtube.com/watch?v=MbZfhBjflqE",

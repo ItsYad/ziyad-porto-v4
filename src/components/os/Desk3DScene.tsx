@@ -371,7 +371,7 @@ export function Desk3DScene({
       tag: "device" | "tape" | "lamp" | "mug";
     }[] = [];
 
-    // ================= CENTER HERO DEVICE (Phone on Mobile, MacBook on Desktop) =================
+    // Center hero device: 3D phone on mobile, MacBook on desktop
     if (isPhoneViewport) {
       const standGroup = new THREE.Group();
       standGroup.position.set(0, 0.016, 0.22);
@@ -480,7 +480,7 @@ export function Desk3DScene({
       interactiveMeshes.push({ mesh: laptopGroup, tag: "device" });
     }
 
-    // ================= REAL PHOTO FRAME ON DESK (Ziyad's actual photo) =================
+    // Framed photo of Ziyad on desk
     const texLoader = new THREE.TextureLoader();
     const photoTex = texLoader.load(asset("/images/profile/about-editorial.jpg"));
     photoTex.colorSpace = THREE.SRGBColorSpace;
@@ -505,7 +505,7 @@ export function Desk3DScene({
     photoFrameGroup.add(photoPlane);
     scene.add(photoFrameGroup);
 
-    // ================= WIRELESS MOUSE =================
+    // Wireless mouse
     const mouse = new THREE.Mesh(
       new THREE.SphereGeometry(0.125, 24, 18),
       new THREE.MeshStandardMaterial({ color: "#25282E", roughness: 0.35 })
@@ -515,7 +515,7 @@ export function Desk3DScene({
     mouse.castShadow = true;
     scene.add(mouse);
 
-    // ================= STUDY LAMP =================
+    // Study lamp
     const lampGroup = new THREE.Group();
     lampGroup.position.set(-2.25, 0, 0.28);
 
@@ -556,7 +556,7 @@ export function Desk3DScene({
     scene.add(lampGroup);
     interactiveMeshes.push({ mesh: lampGroup, tag: "lamp" });
 
-    // ================= STARLING MUG =================
+    // Starling mug
     const mugGroup = new THREE.Group();
     mugGroup.position.set(-1.35, 0, 0.56);
 
@@ -587,7 +587,7 @@ export function Desk3DScene({
     scene.add(mugGroup);
     interactiveMeshes.push({ mesh: mugGroup, tag: "mug" });
 
-    // ================= WALKMAN TAPE DECK =================
+    // Walkman tape deck
     const tapeGroup = new THREE.Group();
     tapeGroup.position.set(1.68, 0, 0.44);
     tapeGroup.rotation.y = -0.25;
@@ -610,7 +610,7 @@ export function Desk3DScene({
     scene.add(tapeGroup);
     interactiveMeshes.push({ mesh: tapeGroup, tag: "tape" });
 
-    // ================= RAYCASTING & CAMERA =================
+    // Raycasting and camera animation
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     let targetTiltX = 0;
@@ -647,12 +647,12 @@ export function Desk3DScene({
             : "Click laptop to open portfolio",
         },
         tape: {
-          id: "Walkman — Putar musik Lo-Fi / Sal Priadi",
-          en: "Walkman — Play Lo-Fi / Sal Priadi",
+          id: "Walkman: Putar musik Lo-Fi / Sal Priadi",
+          en: "Walkman: Play Lo-Fi / Sal Priadi",
         },
         lamp: {
-          id: "Lampu Belajar — Klik untuk nyala/redup",
-          en: "Study Lamp — Click to toggle light",
+          id: "Lampu Belajar: Klik untuk nyala/redup",
+          en: "Study Lamp: Click to toggle light",
         },
         mug: {
           id: "Kopi Starling · HMTC ITS",

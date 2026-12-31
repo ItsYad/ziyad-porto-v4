@@ -242,7 +242,7 @@ function WorkspaceContent() {
                   key={sec.id}
                   type="button"
                   onClick={() => setActiveTab(sec.id)}
-                  className={`px-3 py-1.5 rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
+                  className={`px-3 py-2 min-h-[40px] rounded-md text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer ${
                     active
                       ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                       : "bg-[var(--bg)] text-[var(--text-secondary)] border border-[var(--border-subtle)]"
