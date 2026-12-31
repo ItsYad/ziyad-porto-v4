@@ -368,7 +368,7 @@ export function Desk3DScene({
 
     const interactiveMeshes: {
       mesh: THREE.Object3D;
-      tag: "device" | "tape" | "lamp" | "mug";
+      tag: "device" | "tape" | "lamp" | "mug" | "hidden_minimal";
     }[] = [];
 
     // Center hero device: 3D phone on mobile, MacBook on desktop
@@ -610,6 +610,21 @@ export function Desk3DScene({
     scene.add(tapeGroup);
     interactiveMeshes.push({ mesh: tapeGroup, tag: "tape" });
 
+    // Super-hidden 3D gem tucked behind the study lamp -> portal to minimal
+    const hiddenGemMesh = new THREE.Mesh(
+      new THREE.OctahedronGeometry(0.055, 0),
+      new THREE.MeshStandardMaterial({
+        color: "#F2A65A",
+        emissive: "#8A4F16",
+        emissiveIntensity: 0.45,
+        roughness: 0.25,
+        metalness: 0.7,
+      })
+    );
+    hiddenGemMesh.position.set(-2.35, 0.06, -0.55);
+    scene.add(hiddenGemMesh);
+    interactiveMeshes.push({ mesh: hiddenGemMesh, tag: "hidden_minimal" });
+
     // Raycasting and camera animation
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
@@ -658,6 +673,10 @@ export function Desk3DScene({
           id: "Kopi Starling · HMTC ITS",
           en: "Starling Coffee · HMTC ITS",
         },
+        hidden_minimal: {
+          id: "Hidden Gem: Portal ke Porto Minimal",
+          en: "Hidden Gem: Portal to Minimal Porto",
+        },
       };
 
       callbacksRef.current.onHoverObject(hit ? labels[hit][lang] : null);
@@ -671,6 +690,8 @@ export function Desk3DScene({
         lampOn = !lampOn;
         lampSpot.intensity = lampOn ? 18 : 3;
         bulb.visible = lampOn;
+      } else if (hit === "hidden_minimal") {
+        window.open("https://itsyad.github.io/ziyad-porto-minimal/", "_blank", "noopener,noreferrer");
       }
     };
 
